@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { PLACE_KINDS, getPlaces, type PlaceKind } from "@/lib/content";
-import { Crumbs, StampLink } from "@/components/bits";
+import { StampLink } from "@/components/bits";
 
 export const metadata: Metadata = {
   title: "Cafés & shops",
@@ -17,14 +17,12 @@ export default function PlacesPage() {
   return (
     <div className="wrap">
       <header className="page-head">
-        <Crumbs items={[{ label: "Cafés & shops" }]} />
         <span className="ja-tag" lang="ja">
           スタンプ帳
         </span>
         <h1>The stamp book</h1>
         <p>
-          {places.length} places across {regions.length} regions. Every stamp opens a page with a map, my note, and whatever I
-          ordered there.
+          Every café and shop I&apos;ve been to, with my note from each visit.
         </p>
       </header>
       {ORDER.filter((kind) => places.some((place) => place.kind === kind)).map((kind) => {

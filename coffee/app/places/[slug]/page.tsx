@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 import { PLACE_KINDS, SITE, coffeesAt, getPlace, getPlaces, guidesMentioning, mapsLink, placeWhere, sectionsFor } from "@/lib/content";
 import { day, titleCase } from "@/lib/format";
 import { Cups, Stamp } from "@/components/art";
-import { CoffeeCaption, Crumbs, Gallery, GuideCard, MapEmbed, PacketLink, PinIcon, SampleNote, SectionChips } from "@/components/bits";
+import { CoffeeCaption, Gallery, GuideCard, MapEmbed, PacketLink, PinIcon, SampleNote, SectionChips } from "@/components/bits";
 import { Comments } from "@/components/comments";
 
 export function generateStaticParams() {
@@ -55,7 +55,6 @@ export default async function PlacePage({ params }: { params: Promise<{ slug: st
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
       )}
       <div className="wrap">
-        <Crumbs items={[{ label: "Cafés & shops", href: "/places" }, { label: place.name }]} />
         <div className="detail-grid">
           {place.photos.length > 0 ? (
             <Gallery photos={place.photos} />

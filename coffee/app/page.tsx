@@ -31,8 +31,7 @@ export default function Home() {
               </span>
             </h1>
             <p className="hero2-lede">
-              The Tokyo cafés I sit in, the drip bags I take home, my Starbucks habit and the konbini cup on the way to work. Each one gets a
-              photo and a page.
+              Cafés I&apos;ve sat in and coffee I&apos;ve bought around Japan, with a photo and a short note for each.
             </p>
             <nav aria-label="Jump to a section">
               <ul className="jump">

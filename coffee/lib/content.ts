@@ -24,7 +24,7 @@ export const SITE = {
   url: "https://heykriti.com/coffee",
   home: "https://heykriti.com",
   description:
-    "Every coffee Kriti buys in Japan: drip bags from Kaldi, konbini cans, beans, and the cafés in Tokyo and Sapporo worth the train ride. With photos, maps and honest ratings.",
+    "Kriti's notes on the cafés and coffee around Japan, with a photo of each one.",
 };
 
 export type CoffeeKind = "drip-bag" | "beans" | "ground" | "cafe-drink" | "canned" | "instant" | "konbini";

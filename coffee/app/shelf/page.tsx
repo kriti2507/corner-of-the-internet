@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
 import { COFFEE_KINDS, getCoffees } from "@/lib/content";
-import { CoffeeCaption, Crumbs, PacketLink } from "@/components/bits";
+import { CoffeeCaption, PacketLink } from "@/components/bits";
 import { ShelfBrowser } from "@/components/shelf-browser";
 
 export const metadata: Metadata = {
@@ -36,12 +36,11 @@ export default function ShelfPage() {
   return (
     <div className="wrap">
       <header className="page-head">
-        <Crumbs items={[{ label: "The shelf" }]} />
         <span className="ja-tag" lang="ja">
           棚
         </span>
         <h1>The shelf</h1>
-        <p>Everything I&apos;ve bought and drunk, newest first. Filter by kind or tag, or sort by rating to see the winners.</p>
+        <p>Every coffee I&apos;ve had, newest first.</p>
       </header>
       <section className="section" style={{ paddingTop: 0 }}>
         <Suspense

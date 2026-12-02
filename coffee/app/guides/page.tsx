@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { getGuides } from "@/lib/content";
-import { Crumbs, GuideCard } from "@/components/bits";
+import { GuideCard } from "@/components/bits";
 
 export const metadata: Metadata = {
   title: "Guides",
@@ -13,7 +13,6 @@ export default function GuidesPage() {
   return (
     <div className="wrap">
       <header className="page-head">
-        <Crumbs items={[{ label: "Guides" }]} />
         <span className="ja-tag" lang="ja">
           おすすめ
         </span>

@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 import { COFFEE_KINDS, SITE, getCoffee, getGuide, getGuides, getPlace, mapsLink, placeWhere } from "@/lib/content";
 import { monthYear, yen } from "@/lib/format";
 import { Cups, LetterBoard, Packet, Stamp } from "@/components/art";
-import { Crumbs, SampleNote } from "@/components/bits";
+import { SampleNote } from "@/components/bits";
 import { Comments } from "@/components/comments";
 
 export function generateStaticParams() {
@@ -61,7 +61,6 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
       )}
       <div className="wrap guide-hero">
-        <Crumbs items={[{ label: "Guides", href: "/guides" }, { label: guide.title }]} />
         <LetterBoard guide={guide} />
         <h1 className="sr-only">{guide.title}</h1>
         <div className="guide-intro">

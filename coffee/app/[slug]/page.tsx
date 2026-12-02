@@ -15,7 +15,7 @@ import {
 } from "@/lib/content";
 import { day, titleCase, yen } from "@/lib/format";
 import { Cups, Packet, RoastScale, TasteChart } from "@/components/art";
-import { CoffeeCaption, Crumbs, Gallery, GuideCard, PacketLink, PinIcon, SampleNote, SectionChips } from "@/components/bits";
+import { CoffeeCaption, Gallery, GuideCard, PacketLink, PinIcon, SampleNote, SectionChips } from "@/components/bits";
 import { Comments } from "@/components/comments";
 
 export function generateStaticParams() {
@@ -82,7 +82,6 @@ export default async function CoffeePage({ params }: { params: Promise<{ slug: s
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
       )}
       <div className="wrap">
-        <Crumbs items={[{ label: "The shelf", href: "/shelf" }, { label: coffee.name }]} />
         <div className="detail-grid">
           <div style={{ position: "relative" }}>
             {coffee.photos.length > 0 ? (
