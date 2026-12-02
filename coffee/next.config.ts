@@ -20,6 +20,8 @@ const nextConfig: NextConfig = {
       { source: "/:path+", has: short, destination: "https://heykriti.com/coffee/:path+", basePath: false, permanent: true },
       // The bare vercel.app domain lands on the notebook.
       { source: "/", destination: "/coffee", basePath: false, permanent: false },
+      // Seasonal drinks was merged into the Starbucks section (2 Dec 2026).
+      { source: "/sections/seasonal-drinks", destination: "/sections/starbucks", permanent: false },
       // Old placeholder café slugs from the main site.
       { source: "/example-:rest", destination: "/places", permanent: true },
     ];

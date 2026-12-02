@@ -62,7 +62,7 @@ Same idea in `content/places/`. `kind` is `cafe`, `matcha`, `shop` or `roaster`.
 
 ## Seasonal drinks and chains
 
-- On a coffee, `season: "Holiday 2026"` marks a limited-time drink. It shows as a "Season" line on the page and puts the coffee in the Seasonal drinks section.
+- On a coffee, `season: "Holiday 2026"` marks a limited-time drink. It shows as a "Season" line on the page. (There is no Seasonal drinks section any more: on 2 Dec 2026 it was merged into Starbucks, since only Starbucks drinks were in it. A section with `seasonal: true` would bring it back.)
 - On a place, `brand: Starbucks` says it's a branch of a chain. A coffee's `brand` works the same way.
 
 ## Sections
