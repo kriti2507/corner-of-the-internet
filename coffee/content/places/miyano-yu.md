@@ -10,7 +10,7 @@ tags: [matcha, sento]
 lat: 35.718329
 lng: 139.765228
 mapUrl: "https://www.google.com/maps/place/MATCHA%26ESPRESSO+MIYANO-YU/data=!4m2!3m1!1s0x60188dc24b363b97:0x1240ca35bfd0c006"
-# visited: 2026-11-01
+visited: 2026-11-02
 photos:
   - src: miyano-yu-1.jpg
     alt: "A matcha latte in a double-walled glass on a round wooden table, next to a green polka-dot cushion and a glowing paper lantern, with a long, quiet room behind"
