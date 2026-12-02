@@ -1,7 +1,7 @@
 import Link from "next/link";
 import type { Coffee, Guide, Place, Section } from "@/lib/content";
 import { COFFEE_KINDS, PLACE_KINDS, coffeesAt, getPlace, guidesIn, sectionItems } from "@/lib/content";
-import { hash, yen } from "@/lib/format";
+import { day, hash, yen } from "@/lib/format";
 import { Packet, Stamp } from "./art";
 
 /**
@@ -70,9 +70,20 @@ export function PlacePolaroid({ place }: { place: Place }) {
       <span className="pc-meta">
         <strong>{place.name}</strong>
         <span>{[PLACE_KINDS[place.kind].label, area].filter(Boolean).join(" · ")}</span>
+        <Visited place={place} />
         <Ordered place={place} />
       </span>
     </Link>
+  );
+}
+
+/** The day I went, on every café card and stamp. Nothing when it isn't on record. */
+export function Visited({ place, className = "visited" }: { place: Place; className?: string }) {
+  if (!place.visited) return null;
+  return (
+    <span className={className}>
+      Visited <time dateTime={place.visited}>{day(place.visited)}</time>
+    </span>
   );
 }
 
@@ -94,6 +105,7 @@ export function PlaceTicket({ place }: { place: Place }) {
       <span className="ticket-body">
         <strong>{place.name}</strong>
         <span className="ticket-where">{[PLACE_KINDS[place.kind].label, area].filter(Boolean).join(" · ")}</span>
+        <Visited place={place} />
         {place.note && <span className="ticket-note">{place.note}</span>}
         <Ordered place={place} />
       </span>

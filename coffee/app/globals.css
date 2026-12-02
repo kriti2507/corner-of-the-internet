@@ -542,3 +542,7 @@ a.chip:hover { background: var(--espresso); color: var(--paper); }
 .tickets-note { grid-row: span 2; }
 .tickets-note .note-card { transform: rotate(-1.2deg); }
 .ticket-body .pc-chip { justify-self: start; display: inline-block; margin-top: 0.35rem; padding: 0.05rem 0.6rem; border: 1.5px solid var(--hk-ink); border-radius: 999px; background: var(--hk-butter); font-size: 0.75rem; font-weight: 700; }
+
+/* Visit dates on café cards and stamps */
+.visited, .stamp-date { display: block; font-family: var(--hand); font-size: 1.1rem; line-height: 1.1; color: var(--hk-script, #6d3140); margin-top: 0.2rem; }
+.pc-meta > .visited { color: var(--hk-script, #6d3140); font-size: 1.1rem; }

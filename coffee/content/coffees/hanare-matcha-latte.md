@@ -10,7 +10,7 @@ photos:
     alt: "A matcha latte with a white tulip in the foam, in a round black cup on a wooden table next to a glass of water"
   - src: hanare-coffee-studio-1.jpg
     alt: "The wall inside Hanare Coffee Studio: an olive green and an orange cloth with HANARE COFFEE STUDIO printed on them, above a shelf of cups for sale"
-# date: 2026-12-02
+date: 2026-11-07
 # rating: 4
 # again: yes
 # price: 800

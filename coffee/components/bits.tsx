@@ -3,6 +3,7 @@ import type { Coffee, Place, Guide, Section } from "@/lib/content";
 import { COFFEE_KINDS, PLACE_KINDS, getPlace, placeWhere, sectionItems } from "@/lib/content";
 import { yen } from "@/lib/format";
 import { Cups, LetterBoard, Packet, Stamp } from "./art";
+import { Visited } from "./cards";
 
 /** A coffee on the shelf: its first photo if there is one, else its packet. */
 export function PacketLink({ coffee, tag = true }: { coffee: Coffee; tag?: boolean }) {
@@ -48,6 +49,7 @@ export function StampLink({ place }: { place: Place }) {
       <span className="stamp-where">
         {PLACE_KINDS[place.kind].label} in {placeWhere(place)}
       </span>
+      <Visited place={place} className="stamp-date" />
     </Link>
   );
 }

@@ -15,7 +15,7 @@ photos:
   - src: hanare-matcha-latte-1.jpg
     alt: "A matcha latte with a white tulip in the foam, in a round black cup on a wooden table next to a glass of water"
 # rating: 4        # out of 5, halves are fine
-# visited: 2026-12-02
+visited: 2026-11-07
 ---
 
 A small café on the walk up to Nezu Shrine. The people who work here are really kind, and there's wifi, so on a quiet day it doubles as a nice place to sit with a laptop and get things done. It's a well-loved spot, though, so on weekends expect it to be full.
