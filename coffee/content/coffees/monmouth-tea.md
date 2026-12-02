@@ -2,6 +2,7 @@
 name: "Tea"
 brand: "Monmouth Tea"
 kind: cafe-drink
+boughtAt: monmouth-tea-tokyo-dome-city
 date: 2026-10-21
 summary: "The tea was soooo good."
 tags: [tea]
