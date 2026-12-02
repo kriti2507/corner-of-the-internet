@@ -13,15 +13,15 @@ mapUrl: "https://www.google.com/maps/place/Chotto+Matcha+-+Asakusa/data=!4m2!3m1
 # rating: 4        # out of 5, halves are fine
 visited: 2026-10-24
 photos:
+  - src: chotto-matcha-asakusa-3.jpg
+    alt: "An iced matcha latte in a Chotto Matcha cup on a round wooden table, with a pair of sunglasses beside it"
+    fit: whole
   - src: chotto-matcha-asakusa-1.jpg
     alt: "A paper lantern glowing over a wooden counter lined with rows of colourful maneki-neko lucky cats, menus and a glass case of matcha bowls, by a tall window"
   - src: chotto-matcha-asakusa-2.jpg
     alt: "A round black Chotto Matcha sign with a white Mt. Fuji on it, above a white maneki-neko with a red bib between two small brown cat figures"
   - src: chotto-matcha-iced-latte-1.jpg
     alt: "An iced matcha latte in a Chotto Matcha cup, green on top and milky white below, held up in front of a hanging scroll painting of a pine tree"
-  - src: chotto-matcha-asakusa-3.jpg
-    alt: "An iced matcha latte in a Chotto Matcha cup on a round wooden table, with a pair of sunglasses beside it"
-    fit: whole
   - src: chotto-matcha-asakusa-4.jpg
     alt: "An iced matcha latte held up in front of the busy Chotto Matcha counter and its green noren curtain"
     fit: whole
