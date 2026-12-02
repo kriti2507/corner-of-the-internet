@@ -1,6 +1,6 @@
 import Link from "next/link";
 import type { Coffee, Guide, Place, Section } from "@/lib/content";
-import { COFFEE_KINDS, PLACE_KINDS, getPlace, guidesIn, sectionItems } from "@/lib/content";
+import { COFFEE_KINDS, PLACE_KINDS, coffeesAt, getPlace, guidesIn, sectionItems } from "@/lib/content";
 import { hash, yen } from "@/lib/format";
 import { Packet, Stamp } from "./art";
 
@@ -70,9 +70,17 @@ export function PlacePolaroid({ place }: { place: Place }) {
       <span className="pc-meta">
         <strong>{place.name}</strong>
         <span>{[PLACE_KINDS[place.kind].label, area].filter(Boolean).join(" · ")}</span>
+        <Ordered place={place} />
       </span>
     </Link>
   );
+}
+
+/** "I had" chips: what I ordered at a place, so café drinks show with their café. */
+function Ordered({ place }: { place: Place }) {
+  const had = coffeesAt(place.slug).filter((coffee) => coffee.kind === "cafe-drink");
+  if (had.length === 0) return null;
+  return <span className="pc-chip">I had: {had.map((coffee) => coffee.name).join(", ")}</span>;
 }
 
 /** A place with no photo yet: a small index card with its stamp and my note. */
@@ -87,6 +95,7 @@ export function PlaceTicket({ place }: { place: Place }) {
         <strong>{place.name}</strong>
         <span className="ticket-where">{[PLACE_KINDS[place.kind].label, area].filter(Boolean).join(" · ")}</span>
         {place.note && <span className="ticket-note">{place.note}</span>}
+        <Ordered place={place} />
       </span>
     </Link>
   );
