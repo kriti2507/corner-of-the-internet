@@ -17,6 +17,9 @@ photos:
     alt: "An iced nitro brew with a creamy head, in a clear cup with a Hanaju Yanaka Tokyo sticker, on a wooden tray on the sunny upstairs terrace, with a big tree, old tiled roofs and a blue sky behind"
   - src: hanaju-2.jpg
     alt: "The same nitro brew on its tray, with a weathered two-storey wooden house and its balcony across from the terrace"
+  - src: hanaju-3.jpg
+    alt: "The nitro brew on its tray with my sunglasses beside it, on the sunny terrace under a big tree and old tiled roofs"
+    fit: whole
 ---
 
 The flower shop downstairs and a café up top, in an old wooden building in Yanaka. I went on a sunny Saturday morning and sat out on the upstairs terrace with a very good nitro brew. There's wifi and tables inside and out, and it wasn't crowded.
