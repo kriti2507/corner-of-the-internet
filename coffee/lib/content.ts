@@ -101,6 +101,8 @@ export type Guide = {
   summary?: string;
   date?: string;
   place?: string;
+  /** A section slug: the guide shows as a note inside that section on the home page. */
+  section?: string;
   cover: string;
   items: GuideItem[];
   tags: string[];
@@ -112,18 +114,38 @@ export type Guide = {
 /**
  * A section is a shelf that fills itself: it lists every coffee and place that
  * matches its rule, so a new entry shows up in it without touching the section.
- * Every key given in `match` has to match (brand, tag), and `seasonal: true`
- * takes coffees that have a `season`. Places only match on brand and tag.
+ * Every key given in `match` has to match.
+ *
+ * - brand, tag: coffees and places
+ * - seasonal, kind (one kind or a list): coffees only
+ * - region ("!Tokyo" means anywhere but Tokyo), place (one place kind or a list), chain (false = not a branch of a chain): places only
+ *
+ * A rule with a coffees-only key lists no places, and the other way round.
  */
-export type SectionMatch = { brand?: string; tag?: string; seasonal?: boolean; kind?: CoffeeKind };
+export type SectionMatch = {
+  brand?: string;
+  tag?: string;
+  seasonal?: boolean;
+  kind?: CoffeeKind[];
+  region?: string;
+  place?: PlaceKind[];
+  chain?: boolean;
+};
+
+/** The band colour a section sits on, from the heykriti.com palette. */
+export type SectionColour = "matcha" | "butter" | "sky" | "peach" | "pink" | "lilac" | "cream";
+const SECTION_COLOURS: SectionColour[] = ["matcha", "butter", "sky", "peach", "pink", "lilac", "cream"];
 
 export type Section = {
   type: "section";
   slug: string;
   title: string;
   titleJa?: string;
+  /** Handwritten line above the heading, like "where I sit". */
+  kicker?: string;
   summary?: string;
   order: number;
+  colour: SectionColour;
   match: SectionMatch;
   draft: boolean;
   html: string;
@@ -271,6 +293,7 @@ function guideFrom({ slug, data, body }: Raw): Guide {
     summary: str(data.summary),
     date: day(data.date),
     place: str(data.place),
+    section: str(data.section),
     cover: str(data.cover) ?? "kraft",
     items,
     tags: list(data.tags),
@@ -282,19 +305,26 @@ function guideFrom({ slug, data, body }: Raw): Guide {
 
 function sectionFrom({ slug, data, body }: Raw): Section {
   const raw = data.match && typeof data.match === "object" ? (data.match as Record<string, unknown>) : {};
-  const kind = str(raw.kind) as CoffeeKind | undefined;
+  const kinds = list(raw.kind).filter((kind): kind is CoffeeKind => kind in COFFEE_KINDS);
+  const placeKinds = list(raw.place).filter((kind): kind is PlaceKind => kind in PLACE_KINDS);
+  const colour = str(data.colour) ?? str(data.color);
   return {
     type: "section",
     slug,
     title: str(data.title) ?? slug,
     titleJa: str(data.titleJa),
+    kicker: str(data.kicker),
     summary: str(data.summary),
     order: num(data.order) ?? 100,
+    colour: SECTION_COLOURS.includes(colour as SectionColour) ? (colour as SectionColour) : "cream",
     match: {
       brand: str(raw.brand),
       tag: str(raw.tag),
       seasonal: raw.seasonal === true,
-      kind: kind && kind in COFFEE_KINDS ? kind : undefined,
+      kind: kinds.length ? kinds : undefined,
+      region: str(raw.region),
+      place: placeKinds.length ? placeKinds : undefined,
+      chain: typeof raw.chain === "boolean" ? raw.chain : undefined,
     },
     draft: data.draft === true,
     html: renderMarkdown(body),
@@ -337,21 +367,32 @@ const same = (a?: string, b?: string) => !!a && !!b && a.toLowerCase() === b.toL
 const hasTag = (tags: string[], tag: string) => tags.some((t) => same(t, tag));
 
 function coffeeMatches(coffee: Coffee, match: SectionMatch) {
-  const rules = [
-    match.brand !== undefined && same(coffee.brand, match.brand),
-    match.tag !== undefined && hasTag(coffee.tags, match.tag),
-    match.seasonal && !!coffee.season,
-    match.kind !== undefined && coffee.kind === match.kind,
+  if (match.region !== undefined || match.place || match.chain !== undefined) return false;
+  const rules: [boolean, boolean][] = [
+    [match.brand !== undefined, same(coffee.brand, match.brand)],
+    [match.tag !== undefined, match.tag !== undefined && hasTag(coffee.tags, match.tag)],
+    [!!match.seasonal, !!coffee.season],
+    [!!match.kind, !!match.kind?.includes(coffee.kind)],
   ];
-  const given = [match.brand !== undefined, match.tag !== undefined, !!match.seasonal, match.kind !== undefined];
-  return given.some(Boolean) && given.every((isGiven, i) => !isGiven || rules[i]);
+  return rules.some(([given]) => given) && rules.every(([given, ok]) => !given || ok);
+}
+
+/** "Tokyo" matches Tokyo; "!Tokyo" matches anywhere else that has a region. */
+function regionMatches(region: string, rule?: string) {
+  if (!rule) return false;
+  return rule.startsWith("!") ? !!region && !same(region, rule.slice(1)) : same(region, rule);
 }
 
 function placeMatches(place: Place, match: SectionMatch) {
-  // A rule about seasons or drink kinds is about coffees, so places stay out.
   if (match.seasonal || match.kind) return false;
-  if (match.brand === undefined && match.tag === undefined) return false;
-  return (match.brand === undefined || same(place.brand, match.brand)) && (match.tag === undefined || hasTag(place.tags, match.tag));
+  const rules: [boolean, boolean][] = [
+    [match.brand !== undefined, same(place.brand, match.brand)],
+    [match.tag !== undefined, match.tag !== undefined && hasTag(place.tags, match.tag)],
+    [match.region !== undefined, regionMatches(place.region, match.region)],
+    [!!match.place, !!match.place?.includes(place.kind)],
+    [match.chain !== undefined, match.chain === !!place.brand],
+  ];
+  return rules.some(([given]) => given) && rules.every(([given, ok]) => !given || ok);
 }
 
 /** Everything a section lists, newest coffees first. */
@@ -368,6 +409,9 @@ export function sectionsFor(item: Coffee | Place) {
     item.type === "coffee" ? coffeeMatches(item, section.match) : placeMatches(item, section.match),
   );
 }
+
+/** Guides that sit inside a section on the home page. */
+export const guidesIn = (slug: string) => getGuides().filter((guide) => guide.section === slug);
 
 /** Coffees bought or drunk at a place. */
 export const coffeesAt = (slug: string) => getCoffees().filter((coffee) => coffee.boughtAt === slug);

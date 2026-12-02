@@ -10,6 +10,7 @@ items:
   - place: shelves-coffee
   - place: uni-coffee-roastery-azabu
   - place: iriya-plus-cafe
+section: tokyo-cafes
 tags: [work-friendly, tokyo]
 ---
 

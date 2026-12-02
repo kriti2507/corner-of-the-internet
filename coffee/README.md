@@ -67,23 +67,28 @@ Same idea in `content/places/`. `kind` is `cafe`, `matcha`, `shop` or `roaster`.
 
 ## Sections
 
-A section is a shelf that fills itself. `content/sections/<slug>.md` → `/coffee/sections/<slug>`, plus a block on the home page (newest six, in `order`). It lists every coffee and place that matches its rule, so a new entry shows up without touching the section:
+The home page is the sections, in `order`, each on its own coloured band with taped polaroids: Tokyo Cafes, Coffees to Buy, Starbucks, Konbini, then Beyond Tokyo. A section is a shelf that fills itself. `content/sections/<slug>.md` → `/coffee/sections/<slug>`, plus its band on the home page. It lists every coffee and place that matches its rule, so a new entry shows up without touching the section. Entries with photos come first.
 
 ```markdown
 ---
-title: "Starbucks"
-titleJa: "スタバ"          # optional
+title: "Tokyo Cafes"
+titleJa: "東京のカフェ"     # optional, small red text after the title
+kicker: "where I sit"      # optional, the handwritten line above the title
 summary: "One line under the heading."
 order: 1                   # lower comes first on the home page
+colour: matcha             # matcha, butter, sky, peach, pink, lilac or cream
 match:
-  brand: Starbucks         # coffees and places with this brand
+  region: Tokyo            # places in this region ("!Tokyo" = anywhere else)
+  place: [cafe, matcha]    # places of these kinds
+  chain: false             # false = not a branch of a chain (no brand)
+  # brand: Starbucks       # coffees and places with this brand
   # tag: matcha            # coffees and places with this tag
+  # kind: [drip-bag, beans]  # coffees of these kinds
   # seasonal: true         # coffees that have a season
-  # kind: canned           # coffees of this kind
 ---
 ```
 
-Every key under `match` has to match. Places only match on `brand` and `tag`. Coffee and place pages link to the sections they're in.
+Every key under `match` has to match. `kind` and `seasonal` are about coffees, so a section with them lists no places; `region`, `place` and `chain` are about places, so a section with them lists no coffees. Coffee and place pages link to the sections they're in.
 
 ## Make a guide
 
@@ -95,6 +100,7 @@ title: "The best drip bags to buy at Kaldi"
 summary: "One sentence for the card."
 date: 2026-11-22
 place: kaldi-coffee-farm   # optional, shows "All from KALDI Coffee Farm"
+section: coffees-to-buy    # optional: shows the guide as a sticky note inside that section on the home page
 cover: kraft               # kraft, green, blue or red letter-board
 items:
   - coffee: kaldi-mocha-blend-drip
@@ -107,7 +113,7 @@ Every pick links to its own page, and each coffee or place page lists the guides
 
 ## Samples and drafts
 
-- `sample: true` shows a yellow "Sample" note and keeps the page out of search. The Kaldi coffees, the Kaldi shop text and the Kaldi guide start as samples: swap in your own notes, then remove the line.
+- `sample: true` shows a yellow "Sample" note and keeps the page out of search. (The sample Kaldi coffees and guide were removed on 2 Dec 2026.)
 - `draft: true` hides a page in production but shows it in `npm run dev`.
 
 ## Comments

@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getSection, getSections } from "@/lib/content";
-import { Crumbs, SectionBlock } from "@/components/bits";
+import { Crumbs } from "@/components/bits";
+import { SectionBand } from "@/components/cards";
 
 export function generateStaticParams() {
   return getSections().map((section) => ({ slug: section.slug }));
@@ -24,11 +25,11 @@ export default async function SectionPage({ params }: { params: Promise<{ slug: 
   const section = getSection(slug);
   if (!section) notFound();
   return (
-    <div className="wrap">
-      <header className="page-head">
+    <>
+      <div className="wrap" style={{ paddingTop: "1.4rem" }}>
         <Crumbs items={[{ label: section.title }]} />
-      </header>
-      <SectionBlock section={section} heading="h1" />
-    </div>
+      </div>
+      <SectionBand section={section} heading="h1" />
+    </>
   );
 }

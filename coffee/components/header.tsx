@@ -4,9 +4,10 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 
 const NAV = [
-  { href: "/shelf", label: "The shelf", match: (p: string) => p === "/shelf" },
-  { href: "/places", label: "Cafés & shops", match: (p: string) => p.startsWith("/places") },
-  { href: "/guides", label: "Guides", match: (p: string) => p.startsWith("/guides") },
+  { href: "/sections/tokyo-cafes", label: "Tokyo cafés", match: (p: string) => p === "/sections/tokyo-cafes" },
+  { href: "/sections/coffees-to-buy", label: "To buy", match: (p: string) => p === "/sections/coffees-to-buy" },
+  { href: "/places", label: "All cafés", match: (p: string) => p.startsWith("/places") },
+  { href: "/shelf", label: "All coffees", match: (p: string) => p === "/shelf" },
 ];
 
 export function Header() {
