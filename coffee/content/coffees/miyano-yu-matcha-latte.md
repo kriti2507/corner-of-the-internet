@@ -3,7 +3,7 @@ name: "Matcha latte"
 brand: "Matcha & Espresso Miyano-yu"
 kind: cafe-drink
 boughtAt: miyano-yu
-date: 2026-12-02
+# date: 2026-11-01
 summary: "A hot matcha latte with a rosetta on top, by lantern light in an old bathhouse."
 tags: [matcha]
 photos:
