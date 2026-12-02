@@ -75,6 +75,23 @@ export function PlacePolaroid({ place }: { place: Place }) {
   );
 }
 
+/** A place with no photo yet: a small index card with its stamp and my note. */
+export function PlaceTicket({ place }: { place: Place }) {
+  const area = place.area && place.area !== place.region ? place.area : place.region;
+  return (
+    <Link href={`/places/${place.slug}`} className="ticket">
+      <span className="ticket-stamp" aria-hidden="true">
+        <Stamp place={place} size={72} />
+      </span>
+      <span className="ticket-body">
+        <strong>{place.name}</strong>
+        <span className="ticket-where">{[PLACE_KINDS[place.kind].label, area].filter(Boolean).join(" · ")}</span>
+        {place.note && <span className="ticket-note">{place.note}</span>}
+      </span>
+    </Link>
+  );
+}
+
 /** A guide as a sticky note pinned inside its section, not a section of its own. */
 export function GuideNote({ guide }: { guide: Guide }) {
   const names = guide.items
@@ -90,11 +107,6 @@ export function GuideNote({ guide }: { guide: Guide }) {
   );
 }
 
-/** Photos first, so the page leads with real pictures as they come in. */
-function photosFirst<T extends { photos: unknown[] }>(items: T[]) {
-  return [...items].sort((a, b) => Number(b.photos.length > 0) - Number(a.photos.length > 0));
-}
-
 /**
  * A section as a coloured band: kicker, heading, its guides as notes, then a
  * grid of polaroids. `limit` keeps the home page short; the section's own page
@@ -102,11 +114,17 @@ function photosFirst<T extends { photos: unknown[] }>(items: T[]) {
  */
 export function SectionBand({ section, limit, heading = "h2" }: { section: Section; limit?: number; heading?: "h1" | "h2" }) {
   const { coffees, places } = sectionItems(section);
-  const cards = [
-    ...coffees.map((coffee) => ({ key: `c-${coffee.slug}`, photos: coffee.photos, node: <CoffeePolaroid coffee={coffee} /> })),
-    ...photosFirst(places).map((place) => ({ key: `p-${place.slug}`, photos: place.photos, node: <PlacePolaroid place={place} /> })),
+  // Photos are the star: coffees (photo or drawn packet) and places with photos
+  // get a polaroid; places still waiting for a photo get a small index card.
+  const polaroids = [
+    ...coffees.map((coffee) => ({ key: `c-${coffee.slug}`, node: <CoffeePolaroid coffee={coffee} /> })),
+    ...places.filter((place) => place.photos.length > 0).map((place) => ({ key: `p-${place.slug}`, node: <PlacePolaroid place={place} /> })),
   ];
-  const shown = limit ? cards.slice(0, limit) : cards;
+  const tickets = places.filter((place) => place.photos.length === 0);
+  const total = polaroids.length + tickets.length;
+  const shownPolaroids = limit ? polaroids.slice(0, limit) : polaroids;
+  const shownTickets = limit ? tickets.slice(0, Math.max(0, limit - shownPolaroids.length)) : tickets;
+  const hidden = total - shownPolaroids.length - shownTickets.length;
   const guides = guidesIn(section.slug);
   const id = `section-${section.slug}`;
   const Heading = heading;
@@ -126,23 +144,31 @@ export function SectionBand({ section, limit, heading = "h2" }: { section: Secti
             </Heading>
             {section.summary && <p className="band-sum">{section.summary}</p>}
           </div>
-          {limit !== undefined && cards.length > 0 && (
+          {limit !== undefined && total > 0 && (
             <Link className="band-more" href={`/sections/${section.slug}`}>
-              {cards.length > shown.length ? `All ${cards.length} →` : "Open →"}
+              {hidden > 0 ? `All ${total} →` : "Open →"}
             </Link>
           )}
         </div>
         {heading === "h1" && section.html && <div className="prose" style={{ marginBottom: "2rem" }} dangerouslySetInnerHTML={{ __html: section.html }} />}
-        {cards.length === 0 ? (
-          <p className="band-empty">Nothing here yet. The first one is coming soon.</p>
-        ) : (
+        {total === 0 && <p className="band-empty">Nothing here yet. The first one is coming soon.</p>}
+        {shownPolaroids.length > 0 && (
           <ul className="pc-grid">
-            {shown.map((card) => (
+            {shownPolaroids.map((card) => (
               <li key={card.key}>{card.node}</li>
             ))}
+          </ul>
+        )}
+        {(shownTickets.length > 0 || guides.length > 0) && (
+          <ul className="tickets" style={{ marginTop: shownPolaroids.length ? "3rem" : 0 }}>
             {guides.map((guide) => (
-              <li key={`g-${guide.slug}`} className="pc-grid-note">
+              <li key={`g-${guide.slug}`} className="tickets-note">
                 <GuideNote guide={guide} />
+              </li>
+            ))}
+            {shownTickets.map((place) => (
+              <li key={place.slug}>
+                <PlaceTicket place={place} />
               </li>
             ))}
           </ul>
