@@ -546,3 +546,6 @@ a.chip:hover { background: var(--espresso); color: var(--paper); }
 /* Visit dates on café cards and stamps */
 .visited { display: block; font-family: var(--hand); font-size: 1.1rem; line-height: 1.1; color: var(--hk-script, #6d3140); margin-top: 0.2rem; }
 .pc-meta > .visited { color: var(--hk-script, #6d3140); font-size: 1.1rem; }
+
+/* A photo marked fit: whole is shown in full, never cropped by its frame. */
+img[data-fit="whole"] { object-fit: contain !important; background: var(--kraft-light); }

@@ -51,7 +51,7 @@ export default function Home() {
                 <Link key={photo.src} href={photo.href} className={`hero2-pol hero2-pol-${i}`}>
                   <span className="tape tape-yellow" aria-hidden="true" />
                   {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={photo.src} alt={photo.alt} />
+                  <img src={photo.src} alt={photo.alt} data-fit={photo.fit} />
                   <span className="hero2-pol-cap">{photo.label}</span>
                 </Link>
               ))}

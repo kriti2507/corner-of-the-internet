@@ -16,7 +16,7 @@ export function PacketLink({ coffee, tag = true }: { coffee: Coffee; tag?: boole
       )}
       {photo ? (
         // eslint-disable-next-line @next/next/no-img-element
-        <img className="packet-photo" src={photo.src} alt="" loading="lazy" />
+        <img className="packet-photo" src={photo.src} alt="" data-fit={photo.fit} loading="lazy" />
       ) : (
         <Packet coffee={coffee} />
       )}
@@ -119,13 +119,13 @@ export function MapEmbed({ name, area, lat, lng, href }: { name: string; area?: 
   );
 }
 
-export function Gallery({ photos }: { photos: { src: string; alt: string; caption?: string }[] }) {
+export function Gallery({ photos }: { photos: { src: string; alt: string; caption?: string; fit?: "whole" }[] }) {
   const [first, ...rest] = photos;
   return (
     <div className="gallery">
       <figure>
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={first.src} alt={first.alt} />
+        <img src={first.src} alt={first.alt} data-fit={first.fit} />
         {first.caption && <figcaption>{first.caption}</figcaption>}
       </figure>
       {rest.length > 0 && (
@@ -135,7 +135,7 @@ export function Gallery({ photos }: { photos: { src: string; alt: string; captio
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <a href={photo.src} target="_blank" rel="noreferrer">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={photo.src} alt={photo.alt} loading="lazy" />
+                <img src={photo.src} alt={photo.alt} data-fit={photo.fit} loading="lazy" />
               </a>
             </figure>
           ))}

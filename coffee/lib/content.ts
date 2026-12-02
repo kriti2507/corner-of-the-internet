@@ -32,7 +32,7 @@ export type Roast = "light" | "medium-light" | "medium" | "medium-dark" | "dark"
 export type Again = "yes" | "maybe" | "no";
 export type PlaceKind = "cafe" | "matcha" | "shop" | "roaster";
 
-export type Photo = { src: string; alt: string; caption?: string };
+export type Photo = { src: string; alt: string; caption?: string; fit?: "whole" };
 
 export type Taste = { acidity?: number; body?: number; sweetness?: number; bitterness?: number; aroma?: number };
 
@@ -207,6 +207,8 @@ function photos(value: unknown, fallbackAlt: string): Photo[] {
         src: /^https?:\/\//.test(src) || src.startsWith("/") ? src : `/coffee/photos/${src}`,
         alt: str(item.alt) ?? fallbackAlt,
         caption: str(item.caption),
+        // fit: whole shows the entire photo, uncropped, inside its frame.
+        fit: item.fit === "whole" ? ("whole" as const) : undefined,
       };
     });
 }

@@ -31,7 +31,7 @@ export function CoffeePolaroid({ coffee }: { coffee: Coffee }) {
         <Tape slug={coffee.slug} />
         {photo ? (
           // eslint-disable-next-line @next/next/no-img-element
-          <img className="pc-photo" src={photo.src} alt={photo.alt} loading="lazy" />
+          <img className="pc-photo" src={photo.src} alt={photo.alt} data-fit={photo.fit} loading="lazy" />
         ) : (
           <span className="pc-photo pc-art" data-art="packet">
             <Packet coffee={coffee} />
@@ -59,7 +59,7 @@ export function PlacePolaroid({ place }: { place: Place }) {
         <Tape slug={place.slug} />
         {photo ? (
           // eslint-disable-next-line @next/next/no-img-element
-          <img className="pc-photo" src={photo.src} alt={photo.alt} loading="lazy" />
+          <img className="pc-photo" src={photo.src} alt={photo.alt} data-fit={photo.fit} loading="lazy" />
         ) : (
           <span className="pc-photo pc-art" data-art="stamp" data-kind={place.kind}>
             <Stamp place={place} size={150} />

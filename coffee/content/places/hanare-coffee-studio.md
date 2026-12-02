@@ -11,7 +11,8 @@ lat: 35.719771
 lng: 139.762902
 photos:
   - src: hanare-coffee-studio-1.jpg
-    alt: "Two patterned cloths, one olive green and one orange, hanging on a white wall with HANARE COFFEE STUDIO printed down the side, above a wooden shelf of cups and drippers for sale"
+    fit: whole
+    alt: "Two patterned cloths, one olive green and one orange, hanging on a white wall with HANARE COFFEE STUDIO printed down the side, above a wooden shelf of cups and drippers for sale, with a laptop and a matcha latte on the table in front"
   - src: hanare-matcha-latte-1.jpg
     alt: "A matcha latte with a white tulip in the foam, in a round black cup on a wooden table next to a glass of water"
 # rating: 4        # out of 5, halves are fine
