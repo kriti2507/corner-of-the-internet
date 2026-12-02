@@ -17,7 +17,7 @@ photos:
 # priceNote: "Hot, to take away"
 ---
 
-On a sunny day in south Izu I stopped at The Black Ship Coffee and had the one with the hinoki. It came with a heart on top.
+On a sunny day in south Izu I stopped at The Black Ship Coffee and had the one with the hinoki. It came with a heart on top. They have parking too, which makes it an easy stop on a road trip.
 
 ## What it is
 

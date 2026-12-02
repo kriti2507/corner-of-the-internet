@@ -20,4 +20,5 @@ The coffee stand of Ryokan Ogawa, a family-run inn in Shimoda that opened in 197
 The name is a nod to Shimoda's history: the "black ships" are Commodore Perry's fleet, which came to Shimoda in 1854.
 
 - **Hours:** Friday to Tuesday 9:00 to 16:00; Wednesday and Thursday until 11:00 (as of July 2026).
+- **Parking:** they have their own car park, so it's an easy stop if you're on a road trip around Izu.
 - **On the menu:** espresso ¥500, latte ¥650, affogato ¥750, and iced drip coffee ¥650, which the owner recommends (as of July 2026).
