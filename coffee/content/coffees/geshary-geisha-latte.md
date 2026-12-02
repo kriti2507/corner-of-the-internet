@@ -4,8 +4,8 @@ brand: "Geshary Coffee"
 kind: cafe-drink
 boughtAt: geshary-coffee-hibiya
 date: 2026-11-04
-price: 1320
-priceNote: "Hot, eat in. Price changes with the bean lot."
+price: 1200
+priceNote: "Hot, eat in. About what I remember paying."
 summary: "A Geisha latte with a heart on top, four floors up over Hibiya."
 tags: [view, geisha]
 photos:
@@ -15,7 +15,7 @@ photos:
 # again: yes
 ---
 
-A hot latte made with Geisha beans, poured with a heart on top and drunk by the window on the 4th floor, looking out over Hibiya. Good coffee, and a bit pricey.
+Probably the Geisha latte: a hot latte made with Geisha beans, poured with a heart on top and drunk by the window on the 4th floor, looking out over Hibiya. Good coffee, and a bit pricey.
 
 ## What I thought
 
