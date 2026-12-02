@@ -1,5 +1,6 @@
 import "server-only";
 
+import { cacheLife, cacheTag } from "next/cache";
 import type { TokyoWeather } from "@/lib/tokyo";
 
 export type { TokyoWeather };
@@ -14,12 +15,22 @@ function labelFor(code: number) {
   return "Cloud";
 }
 
-/** Open-Meteo needs no key. A failure hides the weather and leaves the clock. */
+/**
+ * Open-Meteo needs no key. A failure hides the weather and leaves the clock.
+ *
+ * The root layout calls this on every page, so it has to be cached like the
+ * other loaders. Under Cache Components a plain fetch is uncached data, and a
+ * build with no saved fetch cache stops at the first page it prerenders.
+ */
 export async function getTokyoWeather(): Promise<TokyoWeather | null> {
+  "use cache";
+  cacheLife({ stale: 300, revalidate: 1800, expire: 86400 });
+  cacheTag("weather");
+
   try {
     const response = await fetch(
       "https://api.open-meteo.com/v1/forecast?latitude=35.6762&longitude=139.6503&current=temperature_2m,weather_code&timezone=Asia%2FTokyo",
-      { next: { revalidate: 1800 }, signal: AbortSignal.timeout(4000) },
+      { signal: AbortSignal.timeout(4000) },
     );
     if (!response.ok) return null;
     const data = (await response.json()) as {
