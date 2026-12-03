@@ -13,6 +13,9 @@ mapUrl: "https://www.google.com/maps/place/Think+Coffee/data=!4m2!3m1!1s0x60188d
 # rating: 4        # out of 5, halves are fine
 visited: 2026-10-23
 photos:
+  - src: think-coffee-latte-1.jpg
+    alt: "A latte with a heart in the foam, in a Think Coffee paper cup with a colourful illustrated pattern, on a wooden table next to an open laptop"
+    fit: whole
   - src: think-coffee-1.jpg
     alt: "Inside Think Coffee: a long olive-green tufted bench with small round tables under bold yellow posters, one of a gorilla holding a cold brew, with a brick wall of colourful coffee posters and the counter at the back"
     fit: whole
