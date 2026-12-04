@@ -5,7 +5,7 @@ area: "Odori"
 region: "Hokkaido"
 note: "Been here several times. A great place for working."
 myNote: true
-tags: [tea, laptop-friendly]
+tags: [tea, work-friendly]
 address: "2F The JOHNSON STORE Odori Studio, 6-4-1 Minami 1-jo Nishi, Chuo-ku, Sapporo"
 lat: 43.0581212
 lng: 141.3489589
