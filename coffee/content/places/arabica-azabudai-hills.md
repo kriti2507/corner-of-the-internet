@@ -3,7 +3,7 @@ name: "% Arabica Azabudai Hills"
 kind: cafe
 area: "Azabudai Hills"
 region: "Tokyo"
-note: "Skip the decaf. Everything else is good."
+note: "My usual is 4F and I've been way too many times. I like the Single Origin Blend and the Kyoto Latte. Skip the decaf."
 myNote: true
 tags: []
 address: "4F Azabudai Hills, 1-3-1 Azabudai, Minato-ku, Tokyo"
@@ -21,5 +21,8 @@ photos:
     fit: whole
   - src: arabica-azabudai-hills-3.jpg
     alt: "Three small lattes with heart latte art in brown % Arabica cups, lined up on a white table"
+    fit: whole
+  - src: arabica-azabudai-hills-4.jpg
+    alt: "A small latte and a matcha latte, both with heart latte art in % Arabica cups, on the white counter"
     fit: whole
 ---

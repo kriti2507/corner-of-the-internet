@@ -1,11 +1,10 @@
 ---
-name: "Brazil Trapia Farm, drip"
-nameJa: "ブラジル トラピア農園"
+name: "Brazil single origin, drip"
 brand: "Marumi Coffee"
 kind: cafe-drink
 boughtAt: marumi-coffee-sitatte
 date: 2026-12-03
-summary: "A drip coffee from Marumi's Brazil, picked up in the Sapporo Station underground walkway."
+summary: "A drip coffee made with Marumi's Brazil, picked up in the Sapporo Station underground walkway."
 tags: [drip, hot, brazil]
 photos:
   - src: marumi-coffee-sitatte-1.jpg
@@ -15,11 +14,11 @@ photos:
 # again: yes
 ---
 
-A drip coffee from the Marumi stand near Sapporo Station, made with their Brazil.
+A drip coffee from the Marumi stand near Sapporo Station, made with their Brazil single origin. I don't remember which farm it was.
 
 ## What it is
 
-The Brazil on Marumi's own shop right now is Trapia Farm.
+The Brazil on Marumi's own shop right now is Trapia Farm (ブラジル トラピア農園), so it may well have been this one.
 
 - **Region:** Mantiqueira de Minas, Brazil.
 - **Variety:** Yellow Bourbon.
