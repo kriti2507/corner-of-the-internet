@@ -12,9 +12,10 @@ lng: 139.7786871
 mapUrl: "https://www.google.com/maps/place/Savor+the+Matcha/data=!4m2!3m1!1s0x60188f0049d68315:0x521e142748d2611f"
 # rating: 4        # out of 5, halves are fine
 visited: 2026-06-07
-# photos:
-#   - src: savor-the-matcha-1.jpg   # put the file in coffee/public/photos/
-#     alt: What's in the photo
+photos:
+  - src: savor-the-matcha-1.jpg
+    alt: "An iced matcha latte in a clear Savor the Matcha cup, held up in front of the shop's green noren curtain at Ueno Park"
+    fit: whole
 ---
 
 A matcha café a block from Ueno Park and the Tokyo National Museum. I had an iced matcha latte here on 7 June.
