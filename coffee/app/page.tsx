@@ -6,17 +6,26 @@ export default function Home() {
   const sections = getSections();
   const coffees = getCoffees();
 
-  // The hero shows the newest real photos, from coffees and cafés alike.
-  const photos = [
+  // The hero shows three cafés Kriti picked, each with its cover photo.
+  // If a pick is missing, the newest real photos fill the gap.
+  const HERO_PICKS = ["iki-roastery", "chotto-matcha-asakusa", "hanaju"];
+  const places = getPlaces();
+  const picked = HERO_PICKS.flatMap((slug) =>
+    places
+      .filter((place) => place.slug === slug)
+      .flatMap((place) =>
+        place.photos.slice(0, 1).map((photo) => ({ ...photo, href: `/places/${place.slug}`, label: place.name, date: place.visited ?? "" })),
+      ),
+  );
+  const newest = [
     ...coffees.flatMap((coffee) =>
       coffee.photos.slice(0, 1).map((photo) => ({ ...photo, href: `/${coffee.slug}`, label: coffee.name, date: coffee.date ?? "" })),
     ),
-    ...getPlaces().flatMap((place) =>
+    ...places.flatMap((place) =>
       place.photos.slice(0, 1).map((photo) => ({ ...photo, href: `/places/${place.slug}`, label: place.name, date: place.visited ?? "" })),
     ),
-  ]
-    .sort((a, b) => b.date.localeCompare(a.date))
-    .slice(0, 3);
+  ].sort((a, b) => b.date.localeCompare(a.date));
+  const photos = [...picked, ...newest.filter((photo) => !picked.some((p) => p.src === photo.src))].slice(0, 3);
 
   return (
     <>
